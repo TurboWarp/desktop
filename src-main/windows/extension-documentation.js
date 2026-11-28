@@ -1,4 +1,5 @@
 const AbstractWindow = require('./abstract');
+const DocsWindow = require('./docs');
 const {translate} = require('../l10n');
 const {PLATFORM_NAME} = require('../brand');
 
@@ -37,6 +38,12 @@ class ExtensionDocumentationWindow extends AbstractWindow {
 
   isPopup () {
     return true;
+  }
+
+  openLink (url) {
+    if (!DocsWindow.tryOpen(url)) {
+      super.openLink(url);
+    }
   }
 
   /**

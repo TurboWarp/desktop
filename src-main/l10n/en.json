@@ -151,6 +151,10 @@
     "string": "Ignore Warning",
     "developer_comment": "Appears when running the legacy version of the app on a device that does not need to. This button will ignore the warning and continue anyways."
   },
+  "in-app-about.documentation": {
+    "string": "Documentation",
+    "developer_comment": "Part of the in-app (?) button's menu. Opens documentation window."
+  },
   "in-app-about.desktop-settings": {
     "string": "Desktop Settings",
     "developer_comment": "Part of the in-app (?) button's menu. Opens desktop settings window."
@@ -502,5 +506,9 @@
   "extension-documentation.title": {
     "string": "{APP_NAME} Extension Documentation",
     "developer_comment": "Title of in-app window for viewing extension documentation."
+  },
+  "documentation.title": {
+    "string": "{APP_NAME} Documentation",
+    "developer_comment": "Title of in-app window for viewing documentation (docs.turbowarp.org)."
   }
 }

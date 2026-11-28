@@ -47,7 +47,7 @@ Due to the security requirements mandated by custom extensions existing, our des
  - **src-renderer-webpack** runs in an Electron renderer process to make the editor work. This is built by webpack as **dist-renderer-webpack**.
  - **src-renderer** also runs in an Electron renderer process, but without webpack. This is used for things like the privacy policy window.
  - **src-preload** runs as preload scripts in an Electron renderer process. They export glue functions to allow renderer and main to talk to each other in a somewhat controlled manner.
- - **dist-library-files** and **dist-extensions** contain additional static resources managed by `npm run fetch`
+ - **dist-library-files**, **dist-extensions**, and **dist-docs** contain additional static resources managed by `npm run fetch`
 
 To build the webpack portions in src-renderer-webpack for development builds, run this:
 

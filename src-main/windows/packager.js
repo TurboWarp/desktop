@@ -1,4 +1,5 @@
 const AbstractWindow = require('./abstract');
+const DocsWindow = require('./docs');
 const {PACKAGER_NAME} = require('../brand');
 const PackagerPreviewWindow = require('./packager-preview');
 const prompts = require('../prompts');
@@ -87,6 +88,12 @@ class PackagerWindow extends AbstractWindow {
       };
     }
     return super.handleWindowOpen(details);
+  }
+
+  openLink (url) {
+    if (!DocsWindow.tryOpen(url)) {
+      super.openLink(url);
+    }
   }
 
   onBeforeRequest (details, callback) {

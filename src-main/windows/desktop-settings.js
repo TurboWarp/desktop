@@ -1,6 +1,7 @@
 const fsPromises = require('fs/promises');
 const {app, shell} = require('electron');
 const AbstractWindow = require('./abstract');
+const DocsWindow = require('./docs');
 const {translate, getStrings, getLocale} = require('../l10n');
 const {APP_NAME} = require('../brand');
 const settings = require('../settings');
@@ -133,6 +134,12 @@ class DesktopSettingsWindow extends AbstractWindow {
 
   isPopup () {
     return true;
+  }
+
+  openLink (url) {
+    if (!DocsWindow.tryOpen(url)) {
+      super.openLink(url);
+    }
   }
 
   static show () {

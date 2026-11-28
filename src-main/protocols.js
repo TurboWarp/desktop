@@ -66,6 +66,16 @@ const FILE_SCHEMES = {
     defaultExtension: '.html',
     csp: "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'"
   },
+  'tw-docs': {
+    root: path.resolve(__dirname, '../dist-docs'),
+    standard: true,
+    supportFetch: true,
+    secure: true, // for navigator.clipboard
+    brotli: true,
+    directoryIndex: 'index.html',
+    defaultExtension: '.html',
+    csp: "default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self'; frame-src https://turbowarp.org"
+  },
   'tw-update': {
     root: path.resolve(__dirname, '../src-renderer/update'),
     csp: "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://desktop.turbowarp.org"
@@ -83,6 +93,7 @@ const FILE_SCHEMES = {
 const MIME_TYPES = new Map();
 MIME_TYPES.set('.html', 'text/html');
 MIME_TYPES.set('.js', 'text/javascript');
+MIME_TYPES.set('.css', 'text/css');
 MIME_TYPES.set('.map', 'application/json');
 MIME_TYPES.set('.txt', 'text/plain');
 MIME_TYPES.set('.json', 'application/json');

@@ -20,9 +20,11 @@ jobs:
         cache: npm
     - name: Install dependencies
       run: npm ci
+    # Don't need to do a full library assets fetch, that would just cause a lot of unnecessary traffic
     - name: Prepare extensions
-      # Don't need to do a full fetch, that would just cause a lot of unnecessary traffic
       run: node scripts/prepare-extensions.mjs
+    - name: Prepare docs
+      run: node scripts/prepare-docs.mjs
     - name: Compile
       run: npm run webpack:compile
     - name: Package

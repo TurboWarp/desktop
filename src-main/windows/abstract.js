@@ -213,7 +213,7 @@ class AbstractWindow {
    * @param {Electron.HandlerDetails} details
    */
   handleWindowOpen (details) {
-    openExternal(details.url);
+    this.openLink(details.url);
     return {
       action: 'deny'
     };
@@ -303,8 +303,17 @@ class AbstractWindow {
     // Only allow windows to refresh, not navigate anywhere.
     if (url !== this.initialURL) {
       event.preventDefault();
-      openExternal(url);
+      this.openLink(url);
     }
+  }
+
+  /**
+   * Open a link that the window tried to open or navigate to.
+   * Intended to be overridden.
+   * @param {string} url
+   */
+  openLink (url) {
+    openExternal(url);
   }
 
   reload () {
