@@ -31,7 +31,7 @@ You must specify which platform to build for:
     Create appx files for uploading to the Microsoft Store.
 
 --mac
-    Create app for macOS 10.15 and later.
+    Create app for macOS 13 and later.
 
 --mac-legacy-10.13-10.14
     Create app for macOS 10.13 and 10.14 (less secure than --mac).
@@ -42,8 +42,11 @@ You must specify which platform to build for:
 --mac-legacy-11
     Create app for macOS 11 (less secure than --mac).
 
+--mac-legacy-12
+    Create app for macOS 12 (less secure than --mac).
+
 --mac-dir
-    Generate executables for macOS 10.15 and later but don't package into a complete DMG installer.
+    Generate executables for macOS 13 and later but don't package into a complete DMG installer.
     Primarily for debugging.
 
 --debian
@@ -71,12 +74,14 @@ You can also specify which architecture you're building for:
 
 --ia32
     32-bit x86. Windows only.
+    Always uses Electron 43 or older as newer versions do not support it (less secure than --x64).
 
 --arm64
     64-bit ARM. Supported on Windows, macOS, Linux.
 
 --armv7l
     32-bit ARM. Linux only.
+    Always uses Electron 43 or older as newer versions do not support it (less secure than --arm64).
 
 --universal
     Combines --x64 (Intel Silicon) and --arm64 (Apple Silicon) into one file. macOS only.

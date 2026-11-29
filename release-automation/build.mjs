@@ -21,6 +21,27 @@ const ELECTRON_32_FINAL = '32.3.3';
 // Electron 37 is the last version to support macOS 11
 const ELECTRON_37_FINAL = '37.10.3';
 
+// Electron 43 is the last version to support macOS 12, Windows ia32, Linux armv7l
+// TODO: 43 is still being updated until January 2027, we should keep bumping this
+const ELECTRON_43_FINAL = '43.8.13';
+
+/**
+ * Gets default overridden Electron version to use for a specific architecture.
+ * @param {keyof (typeof import('electron-builder').Arch)} archName
+ * @returns {string|null} null = just use whatever is in package.json.
+ */
+const getDefaultElectronOverride = archName => {
+  if (archName === 'ia32') {
+    // 32-bit Windows x86 dropped off here
+    return ELECTRON_43_FINAL;
+  }
+  if (archName === 'armv7l') {
+    // 32-bit Linux ARM dropped off here
+    return ELECTRON_43_FINAL;
+  }
+  return null;
+};
+
 /**
  * @returns {Date}
  */
@@ -219,6 +240,7 @@ const build = async ({
       },
       afterPack: arch === Arch.universal ? afterPackForUniversalMac : afterPack,
       afterSign,
+      electronVersion: getDefaultElectronOverride(archName),
       ...extraConfig
     };
 
@@ -318,6 +340,19 @@ const buildMacLegacy11 = () => build({
   }
 });
 
+const buildMacLegacy12 = () => build({
+  platformName: 'MAC',
+  platformType: 'dmg',
+  manageUpdates: true,
+  legacy: true,
+  extraConfig: {
+    mac: {
+      artifactName: '${productName}-Legacy-12-Setup-${version}.${ext}'
+    },
+    electronVersion: ELECTRON_43_FINAL
+  }
+});
+
 const buildMacDir = () => build({
   platformName: 'MAC',
   platformType: 'dir',
@@ -382,6 +417,7 @@ const run = async () => {
     '--mac-legacy-10.13-10.14': buildMacLegacy10131014,
     '--mac-legacy-10.15': buildMacLegacy1015,
     '--mac-legacy-11': buildMacLegacy11,
+    '--mac-legacy-12': buildMacLegacy12,
     '--mac-dir': buildMacDir,
     '--debian': buildDebian,
     '--tarball': buildTarball,
