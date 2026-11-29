@@ -32,6 +32,17 @@ app.enableSandbox();
 // https://github.com/LLK/scratch-desktop/blob/4b462212a8e406b15bcf549f8523645602b46064/src/main/index.js#L45
 app.commandLine.appendSwitch('host-resolver-rules', 'MAP device-manager.scratch.mit.edu 127.0.0.1');
 
+/**
+ * Enable/disable Chromium features while preserving custom --disable-features and --enable-features that the
+ * user put on the command line when they called us (common to workaround Wayland issues, for example).
+ * @param {'enable-features'|'disable-features'} name
+ * @param {string} feature
+ */
+const appendFeatureSwitch = (name, feature) => {
+  const existing = app.commandLine.getSwitchValue(name);
+  app.commandLine.appendSwitch(name, existing ? `${existing},${feature}` : feature);
+};
+
 // Disable Chromium's "defer renderer tasks after input" to mitigate platform bug
 // that causes significant lag when processing key events in projects with many
 // SVGs.
@@ -45,12 +56,12 @@ app.commandLine.appendSwitch('host-resolver-rules', 'MAP device-manager.scratch.
 // The underlying issue of inert <img> creating excessive task queues remains,
 // so we can still get some stutters occasionally, but this reduces it a fair bit.
 // The possible loss in input latency is tolerable due to the performance impact.
-app.commandLine.appendSwitch('disable-features', 'DeferRendererTasksAfterInput');
+appendFeatureSwitch('disable-features', 'DeferRendererTasksAfterInput');
 
 // Enable SharedArrayBuffer even without cross-origin isolation. Document-Isolation-Policy
 // would be less invasive, but it makes any data: iframe crash the entire app due to
 // an Electron/Chromium bug (https://github.com/TurboWarp/desktop/issues/1446).
-app.commandLine.appendSwitch('enable-features', 'SharedArrayBuffer');
+appendFeatureSwitch('enable-features', 'SharedArrayBuffer');
 
 if (!settings.hardwareAcceleration) {
   app.disableHardwareAcceleration();
