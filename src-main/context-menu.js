@@ -54,8 +54,8 @@ app.on('web-contents-created', (_event, webContents) => {
         id: 'cut',
         label: translate('context.cut'),
         enabled: hasText,
-        click: () => {
-          clipboard.writeText(text);
+        click: async () => {
+          await clipboard.writeText(text);
           webContents.cut();
         }
       });
@@ -65,8 +65,8 @@ app.on('web-contents-created', (_event, webContents) => {
         id: 'copy',
         label: translate('context.copy'),
         enabled: hasText,
-        click: () => {
-          clipboard.writeText(text);
+        click: async () => {
+          await clipboard.writeText(text);
         }
       });
     }
