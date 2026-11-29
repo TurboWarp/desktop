@@ -151,6 +151,22 @@
     "string": "Ignore Warning",
     "developer_comment": "Appears when running the legacy version of the app on a device that does not need to. This button will ignore the warning and continue anyways."
   },
+  "unnecessary-32-bit.title": {
+    "string": "Please download the 64-bit version instead",
+    "developer_comment": "Appears when running the 32-bit version of the app on a 64-bit computer"
+  },
+  "unnecessary-32-bit.message": {
+    "string": "You're using the 32-bit version of {APP_NAME} on a 64-bit computer. Please install the 64-bit version instead as it can handle much bigger projects and is more secure.",
+    "developer_comment": "Appears when running the 32-bit version of the app on a 64-bit computer"
+  },
+  "unnecessary-32-bit.ok": {
+    "string": "Exit and Update",
+    "developer_comment": "Appears when running the 32-bit version of the app on a 64-bit computer. This button will open a browser to install the correct version."
+  },
+  "unnecessary-32-bit.ignore": {
+    "string": "Ignore Warning",
+    "developer_comment": "Appears when running the 32-bit version of the app on a 64-bit computer. This button will ignore the warning and continue anyways."
+  },
   "in-app-about.documentation": {
     "string": "Documentation",
     "developer_comment": "Part of the in-app (?) button's menu. Opens documentation window."
