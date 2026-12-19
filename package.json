@@ -20,9 +20,9 @@
     "semver": "^7.7.3"
   },
   "devDependencies": {
-    "@babel/core": "^7.28.4",
-    "@babel/preset-env": "^7.12.16",
-    "@babel/preset-react": "^7.13.13",
+    "@babel/core": "^8.1.9",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/preset-react": "^8.1.5",
     "@electron/fuses": "^2.1.2",
     "@turbowarp/docs": "github:TurboWarp/docs#master",
     "@turbowarp/extensions": "github:TurboWarp/extensions#master",

@@ -27,7 +27,11 @@ const base = {
                     /node_modules[\\/]@vernier[\\/]godirect/
                 ],
                 options: {
-                    presets: ['@babel/preset-env', '@babel/preset-react']
+                    babelrc: false,
+                    presets: [
+                        '@babel/preset-env',
+                        ['@babel/preset-react', {runtime: 'classic'}]
+                    ]
                 }
             },
             {
