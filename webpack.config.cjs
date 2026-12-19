@@ -5,22 +5,41 @@ const CopyWebpackPlugin = require('copy-webpack-plugin');
 const base = {
     mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
     devtool: process.env.NODE_ENV === 'production' ? false : 'cheap-source-map',
-    target: 'web',
+    performance: {
+        hints: false
+    },
+    ignoreWarnings: [
+        {
+            module: /react-virtualized/,
+            message: /bpfrpt_proptype_WindowScroller/
+        }
+    ],
     module: {
         rules: [
             {
                 test: /\.jsx?$/,
                 loader: 'babel-loader',
+                include: [
+                    path.resolve(__dirname, 'src-renderer-webpack'),
+                    /node_modules[\\/]scratch-[^\\/]+[\\/]src/,
+                    /node_modules[\\/](htmlparser2|domhandler|domutils|dom-serializer|entities)[\\/]/,
+                    /node_modules[\\/]pify/,
+                    /node_modules[\\/]@vernier[\\/]godirect/
+                ],
                 options: {
                     presets: ['@babel/preset-env', '@babel/preset-react']
                 }
             },
             {
+                test: /\.js$/,
+                include: path.resolve(__dirname, 'src-renderer-webpack'),
+                type: 'javascript/auto'
+            },
+            {
                 test: /\.(svg|png|wav|gif|jpg|mp3|woff2|hex)$/,
-                loader: 'file-loader',
-                options: {
-                    outputPath: 'static/assets/',
-                    esModule: false
+                type: 'asset/resource',
+                generator: {
+                    filename: 'static/assets/[contenthash][ext]'
                 }
             },
             {
@@ -32,10 +51,12 @@ const base = {
                     {
                         loader: 'css-loader',
                         options: {
-                            modules: true,
-                            importLoaders: 1,
-                            localIdentName: '[name]_[local]_[hash:base64:5]',
-                            camelCase: true
+                            modules: {
+                                localIdentName: '[name]_[local]_[hash:base64:5]',
+                                namedExport: false,
+                                exportLocalsConvention: 'camelCase'
+                            },
+                            importLoaders: 1
                         }
                     },
                     {
@@ -61,12 +82,15 @@ module.exports = [
         ...base,
         output: {
             path: path.resolve(__dirname, 'dist-renderer-webpack/editor/gui'),
-            filename: 'index.js'
+            filename: 'index.js',
+            clean: true
         },
         entry: './src-renderer-webpack/editor/gui/index.jsx',
         plugins: [
             new DefinePlugin({
-                'process.env.ROOT': '""'
+                'process.env.DEBUG': Boolean(process.env.DEBUG),
+                'process.env.ROOT': '""',
+                'process.env.ENABLE_WINDCHIMES': '""'
             }),
             new CopyWebpackPlugin({
                 patterns: [
@@ -89,19 +113,15 @@ module.exports = [
                     }
                 ]
             })
-        ],
-        resolve: {
-            alias: {
-                'scratch-gui$': path.resolve(__dirname, 'node_modules/scratch-gui/src/index.js'),
-            }
-        }
+        ]
     },
 
     {
         ...base,
         output: {
             path: path.resolve(__dirname, 'dist-renderer-webpack/editor/addons'),
-            filename: 'index.js'
+            filename: 'index.js',
+            clean: true
         },
         entry: './src-renderer-webpack/editor/addons/index.jsx',
         plugins: [
