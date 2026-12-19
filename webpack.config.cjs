@@ -64,7 +64,8 @@ const base = {
                                 namedExport: false,
                                 exportLocalsConvention: 'camelCase'
                             },
-                            importLoaders: 1
+                            importLoaders: 1,
+                            sourceMap: false
                         }
                     },
                     {
