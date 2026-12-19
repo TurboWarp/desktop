@@ -17,6 +17,10 @@ const base = {
     module: {
         rules: [
             {
+                resourceQuery: /raw/,
+                type: 'asset/source'
+            },
+            {
                 test: /\.jsx?$/,
                 loader: 'babel-loader',
                 include: [
