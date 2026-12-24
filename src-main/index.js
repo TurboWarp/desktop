@@ -63,6 +63,23 @@ appendFeatureSwitch('disable-features', 'DeferRendererTasksAfterInput');
 // an Electron/Chromium bug (https://github.com/TurboWarp/desktop/issues/1446).
 appendFeatureSwitch('enable-features', 'SharedArrayBuffer');
 
+/**
+ * Add new --js-flags arguments without breaking anything that the user might've supplied on command line.
+ * @param {string[]} flags
+ */
+const addDefaultJSFlags = (flags) => {
+  const existing = app.commandLine.getSwitchValue('js-flags');
+  app.commandLine.appendSwitch('js-flags', [...flags, existing].filter(Boolean).join(' '));
+};
+
+// Enable more aggressive V8 inlining.
+addDefaultJSFlags([
+  // Default: 460
+  '--max-inlined-bytecode-size=1500',
+  // Default: 920
+  '--max-inlined-bytecode-size-cumulative=4000'
+]);
+
 if (!settings.hardwareAcceleration) {
   app.disableHardwareAcceleration();
 
