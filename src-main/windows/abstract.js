@@ -325,6 +325,15 @@ class AbstractWindow {
   }
 
   /**
+   * @param {Electron.PermissionCheckHandlerHandlerDetails | Electron.PermissionRequest} details
+   * @returns {boolean}
+   */
+  isTrustedFrame (details) {
+    // to be overridden
+    return details.isMainFrame;
+  }
+
+  /**
    * @see {Electron.Session.setPermissionCheckHandler}
    * @param {string} permisson
    * @param {Electron.PermissionCheckHandlerHandlerDetails} details

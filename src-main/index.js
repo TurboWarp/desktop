@@ -101,11 +101,11 @@ app.on('session-created', (session) => {
     if (!webContents) {
       return framelessPermissions.check(permission, requestingOrigin, details);
     }
-    if (!details.isMainFrame) {
-      return false;
-    }
     const window = AbstractWindow.getWindowByWebContents(webContents);
     if (!window) {
+      return false;
+    }
+    if (!window.isTrustedFrame(details)) {
       return false;
     }
     const allowed = window.handlePermissionCheck(permission, details);
@@ -117,12 +117,12 @@ app.on('session-created', (session) => {
       callback(framelessPermissions.request(permission, details));
       return;
     }
-    if (!details.isMainFrame) {
+    const window = AbstractWindow.getWindowByWebContents(webContents);
+    if (!window) {
       callback(false);
       return;
     }
-    const window = AbstractWindow.getWindowByWebContents(webContents);
-    if (!window) {
+    if (!window.isTrustedFrame(details)) {
       callback(false);
       return;
     }

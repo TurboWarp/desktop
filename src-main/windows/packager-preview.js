@@ -17,6 +17,11 @@ class PackagerPreviewWindow extends ProjectRunningWindow {
     return true;
   }
 
+  isTrustedFrame (details) {
+    // The project is run in an iframe.
+    return true;
+  }
+
   static getBrowserWindowOverrides () {
     return {
       title: translate('packager.loading-preview'),
